@@ -1,0 +1,108 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Calculadora.MainWindow"
+        Title="Calculadora"
+        Width="320"
+        Height="480"
+        Background="#1C1C1C">
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="CornerRadius" Value="40"/>
+            <Setter Property="MinWidth" Value="60"/>
+            <Setter Property="MinHeight" Value="60"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Números -->
+        <Style Selector="Button.num">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="#2F2F2F"/>
+            <Setter Property="Foreground" Value="white"/>
+        </Style>
+
+        <!-- Operadores -->
+        <Style Selector="Button.op">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="#0052CC"/>
+            <Setter Property="Foreground" Value="white"/>
+        </Style>
+
+        <!-- Igual -->
+        <Style Selector="Button.eq">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="#33ff66"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Limpar -->
+        <Style Selector="Button.clear">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="#FF3B30"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Hover -->
+        <Style Selector="Button:pointerover">
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="15">
+        
+        <!-- Display -->
+        <Border Background="#D9D9D9" CornerRadius="10" Padding="10" Margin="0,0,0,15">
+            <TextBox x:Name="Display"
+                     FontSize="36"
+                     FontWeight="Bold"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     IsReadOnly="True"
+                     TextAlignment="Right"
+                     Foreground="Black"
+                      />
+        </Border>
+
+        <!-- Botões -->
+        <Grid Grid.Row="1" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*">
+            
+            <!-- Linha 1 -->
+            <Button Content="7" Grid.Row="0" Grid.Column="0" Classes="num" Click="OnButtonClick"/>
+            <Button Content="8" Grid.Row="0" Grid.Column="1" Classes="num" Click="OnButtonClick"/>
+            <Button Content="9" Grid.Row="0" Grid.Column="2" Classes="num" Click="OnButtonClick"/>
+            <Button Content="÷" Grid.Row="0" Grid.Column="3" Classes="op" Click="OnButtonClick"/>
+
+            <!-- Linha 2 -->
+            <Button Content="4" Grid.Row="1" Grid.Column="0" Classes="num" Click="OnButtonClick"/>
+            <Button Content="5" Grid.Row="1" Grid.Column="1" Classes="num" Click="OnButtonClick"/>
+            <Button Content="6" Grid.Row="1" Grid.Column="2" Classes="num" Click="OnButtonClick"/>
+            <Button Content="×" Grid.Row="1" Grid.Column="3" Classes="op" Click="OnButtonClick"/>
+
+            <!-- Linha 3 -->
+            <Button Content="1" Grid.Row="2" Grid.Column="0" Classes="num" Click="OnButtonClick"/>
+            <Button Content="2" Grid.Row="2" Grid.Column="1" Classes="num" Click="OnButtonClick"/>
+            <Button Content="3" Grid.Row="2" Grid.Column="2" Classes="num" Click="OnButtonClick"/>
+            <Button Content="−" Grid.Row="2" Grid.Column="3" Classes="op" Click="OnButtonClick"/>
+
+            <!-- Linha 4 -->
+            <Button Content="0" Grid.Row="3" Grid.Column="0" Classes="num" Click="OnButtonClick"/>
+            <Button Content="." Grid.Row="3" Grid.Column="1" Classes="num" Click="OnButtonClick"/>
+            <Button Content="=" Grid.Row="3" Grid.Column="2" Classes="eq" Click="OnEqualClick"/>
+            <Button Content="+" Grid.Row="3" Grid.Column="3" Classes="op" Click="OnButtonClick"/>
+
+            <!-- Linha 5 -->
+            <Button Content="C" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Classes="clear" Margin="0" Click="OnClearClick"/>
+        </Grid>
+    </Grid>
+</Window>
